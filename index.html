@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Ikiss 💗</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; overflow-x:hidden;
+  font-family:Georgia, "Times New Roman", serif;
+  background:linear-gradient(135deg,#fff0f5,#ffd6e7,#f8c8dc);
+  color:#6b2148; display:flex; justify-content:center; align-items:center;
+}
+.container{width:min(920px,92%); padding:30px 0}
+.card{
+  position:relative; overflow:hidden; text-align:center;
+  background:rgba(255,255,255,.78); border:2px solid rgba(255,105,160,.25);
+  border-radius:32px; padding:42px 28px;
+  box-shadow:0 20px 60px rgba(139,36,91,.18);
+  backdrop-filter:blur(8px);
+}
+h1{font-size:clamp(38px,7vw,70px); margin:5px 0 8px; color:#c72e73}
+.name{font-size:clamp(26px,5vw,42px); font-weight:bold; color:#8e2858}
+.date{margin:10px auto 24px; font-size:20px; color:#a34a76}
+.age-wrap{display:flex; justify-content:center; align-items:center; gap:14px; margin:20px 0}
+.age{
+  width:120px;height:120px;border-radius:50%; display:grid;place-items:center;
+  background:linear-gradient(145deg,#ff6fa8,#d92d75);color:white;
+  font-size:55px;font-weight:bold; box-shadow:0 10px 25px rgba(217,45,117,.3);
+  transition:.35s;
+}
+.age.pop{transform:scale(1.15) rotate(5deg)}
+button{
+  border:0; padding:13px 20px; border-radius:999px; cursor:pointer;
+  color:white; background:#a92762; font-size:16px; font-weight:bold;
+  box-shadow:0 8px 18px rgba(169,39,98,.25);
+}
+button:hover{background:#d13b7a; transform:translateY(-2px)}
+.message{
+  max-width:720px; margin:25px auto; padding:24px;
+  border-radius:22px; background:#fff7fa; line-height:1.75; font-size:18px;
+}
+.message strong{color:#c42e70}
+.from{font-size:18px;margin-top:25px;color:#8b315c}
+.heart{position:absolute; font-size:24px; animation:float 5s infinite ease-in-out; opacity:.7}
+.h1{left:6%;top:12%}.h2{right:7%;top:18%;animation-delay:1s}.h3{left:10%;bottom:12%;animation-delay:2s}.h4{right:10%;bottom:10%;animation-delay:3s}
+@keyframes float{50%{transform:translateY(-18px) rotate(8deg)}}
+#sparkles{position:fixed;inset:0;pointer-events:none}
+.spark{position:absolute;animation:fall 1.8s linear forwards;font-size:22px}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:0}}
+footer{margin-top:20px;font-size:13px;color:#9d5a7b}
+</style>
+</head>
+<body>
+<div id="sparkles"></div>
+<main class="container">
+<section class="card">
+  <div class="heart h1">💗</div><div class="heart h2">💕</div>
+  <div class="heart h3">💖</div><div class="heart h4">🌸</div>
+  <div style="font-size:48px">🎂✨</div>
+  <h1>Happy Birthday!</h1>
+  <div class="name">Ikiss 💕</div>
+  <div class="date">6 September</div>
+
+  <div class="age-wrap">
+    <div class="age" id="age">13</div>
+    <button id="btn">🎉 Ubah Umur</button>
+  </div>
+
+  <div class="message">
+    <p><strong>Selamat ulang tahun, Ikiss! 🥳💗</strong></p>
+    <p>
+      Semoga panjang umur, sehat selalu, dan semua cita-cita serta impianmu
+      bisa tercapai satu per satu. Semoga hari-harimu ke depan dipenuhi
+      kebahagiaan, rezeki, pengalaman seru, dan orang-orang baik yang selalu
+      mendukungmu.
+    </p>
+    <p>
+      Semoga makin cantik, makin imut, dan makin lucu...
+      <br><b>tapi jangan terlalu lucu, nanti orang-orang pada betah ngobrol sama kamu terus 😆💐</b>
+    </p>
+    <p>
+      Tetap jadi Ikiss yang ceria, baik, dan menyenangkan.
+      Kalau ada masalah, semoga selalu diberi kekuatan untuk melewatinya.
+      Kalau ada kesempatan, semoga berani mengambilnya.
+      Dan kalau ada makanan enak... semoga ingat traktir teman juga. 😂🍰
+    </p>
+    <p>Pokoknya, semoga tahun ini jadi salah satu tahun terbaikmu. 💞</p>
+  </div>
+
+  <div class="from">Dengan doa dan ucapan terbaik,<br><strong>Fikri 💗 untuk Ikiss</strong></div>
+  <footer>Made with 💕 khusus untuk hari spesial Ikiss</footer>
+</section>
+</main>
+
+<script>
+const btn=document.getElementById('btn');
+const age=document.getElementById('age');
+let changed=false;
+btn.addEventListener('click',()=>{
+  if(!changed){
+    age.textContent='14';
+    age.classList.add('pop');
+    btn.textContent='🎊 Yeay, sekarang 14!';
+    changed=true;
+    for(let i=0;i<35;i++){
+      const s=document.createElement('span');
+      s.className='spark';
+      s.textContent=['💗','💕','✨','🌸','🎉'][Math.floor(Math.random()*5)];
+      s.style.left=Math.random()*100+'vw';
+      s.style.top='-30px';
+      s.style.animationDelay=Math.random()*.8+'s';
+      document.getElementById('sparkles').appendChild(s);
+      setTimeout(()=>s.remove(),2600);
+    }
+  }
+});
+</script>
+</body>
+</html>
